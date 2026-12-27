@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор выручки Авито</title>
+  <meta name="description" content="Бесплатный калькулятор выручки продавца: комиссия, скидка на доставку и итоговая сумма.">
+  <meta name="theme-color" content="#f4f6f7">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo" aria-hidden="true">₽</div>
+      <div>
+        <h1>Калькулятор выручки Авито</h1>
+        <p>Сколько денег получит продавец</p>
+      </div>
+    </header>
+
+    <div class="surface">
+      <section class="inputs" aria-label="Параметры продажи">
+        <div class="control">
+          <label class="field-label" for="price">Цена товара</label>
+          <div class="input-wrap">
+            <input id="price" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="555">
+            <span aria-hidden="true">₽</span>
+          </div>
+        </div>
+
+        <div class="control">
+          <div class="discount-label">
+            <label class="field-label" for="discountAmount">Скидка на доставку</label>
+          </div>
+          <div class="discount-controls" id="discountControls">
+            <div class="input-wrap">
+              <input id="discountAmount" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="30">
+              <span aria-hidden="true">₽</span>
+            </div>
+            <label class="caption" for="discount">Выберите сумму (от 30 ₽)</label>
+            <input id="discount" type="range" min="30" max="350" step="10" value="30">
+            <div class="range-ends" aria-hidden="true"><span>30 ₽</span><span>350 ₽</span></div>
+            <div class="presets" aria-label="Быстрый выбор скидки">
+              <button type="button" data-discount="30">30 ₽</button>
+              <button type="button" data-discount="100">100 ₽</button>
+              <button type="button" data-discount="200">200 ₽</button>
+              <button type="button" data-discount="350">350 ₽</button>
+            </div>
+          </div>
+          <label class="toggle-row" for="enabled">
+            Учитывать скидку
+            <input class="switch" type="checkbox" id="enabled" checked>
+          </label>
+        </div>
+
+        <div class="control">
+          <label class="field-label" for="commission">Комиссия Авито</label>
+          <div class="input-wrap">
+            <input id="commission" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="7">
+            <span aria-hidden="true">%</span>
+          </div>
+          <p class="caption">Укажи свою ставку комиссии.</p>
+        </div>
+      </section>
+
+      <section class="result" aria-label="Результат расчёта">
+        <div class="result-head">
+          <span class="field-label">Получишь на руки</span>
+          <output class="amount" id="net" aria-live="polite">486,15 ₽</output>
+          <span class="tag" id="retained">87,6% от цены товара</span>
+        </div>
+        <div class="bar" id="bar" role="img" aria-label="Распределение стоимости товара">
+          <span class="net-color" id="netBar"></span>
+          <span class="discount-color" id="deliveryBar"></span>
+          <span class="fee-color" id="commissionBar"></span>
+        </div>
+        <div class="breakdown">
+          <div class="line"><span class="line-label"><i class="dot net-color"></i>Твоя выручка</span><b id="netLine">486,15 ₽</b></div>
+          <div class="line"><span class="line-label"><i class="dot discount-color"></i>Скидка на доставку</span><b id="discountLine">−30 ₽</b></div>
+          <div class="line"><span class="line-label"><i class="dot fee-color"></i>Комиссия</span><b id="commissionLine">−38,85 ₽</b></div>
+          <div class="line total"><span class="line-label">Всего удержаний</span><b id="deductions">68,85 ₽</b></div>
+        </div>
+        <div class="comparison">
+          <span class="caption">Выручка без скидки на доставку</span>
+          <strong id="without">516,15 ₽</strong>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p class="caption">Неофициальный калькулятор. Расчёт предполагает полное удержание скидки и комиссию от цены товара. Фактические суммы зависят от условий заказа.</p>
+      <button class="reset" id="reset" type="button">Сбросить</button>
+    </footer>
+    <noscript><p>Для интерактивного расчёта включите JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

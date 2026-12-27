@@ -1,0 +1,17 @@
+{
+  "name": "avito-revenue-calculator",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Неофициальный калькулятор выручки продавца Авито",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.js src",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/serve.js dist",
+    "test": "node --test",
+    "check": "node --check src/calculator.js && node --check src/app.js && node --check scripts/build.js && node --check scripts/serve.js"
+  }
+}
